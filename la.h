@@ -3266,9 +3266,10 @@ LADEF V2f v2f_reflect(V2f i, V2f n)
 
 LADEF M2f m2f_id(void)
 {
-    M2f m = m2f_zero();
-    m._11 = 1;
-    m._22 = 1;
+    M2f m = {
+        ._11=1,._12=0,
+        ._21=0,._22=1,
+    };
     return m;
 }
 
@@ -3301,11 +3302,12 @@ LADEF V2f m2f_mul_vec(M2f m, V2f v)
 
 LADEF M2f m2f_rot(float angle)
 {
-    M2f m;
-    m._11 = cosf(angle);
-    m._12 = -sinf(angle);
-    m._21 = sinf(angle);
-    m._22 = cosf(angle);
+    float c = cosf(angle);
+    float s = sinf(angle);
+    M2f m = {
+        ._11=c,._12=-s,
+        ._21=s,._22=c,
+    };
     return m;
 }
 
@@ -3572,9 +3574,10 @@ LADEF V2d v2d_reflect(V2d i, V2d n)
 
 LADEF M2d m2d_id(void)
 {
-    M2d m = m2d_zero();
-    m._11 = 1;
-    m._22 = 1;
+    M2d m = {
+        ._11=1,._12=0,
+        ._21=0,._22=1,
+    };
     return m;
 }
 
@@ -3607,11 +3610,12 @@ LADEF V2d m2d_mul_vec(M2d m, V2d v)
 
 LADEF M2d m2d_rot(double angle)
 {
-    M2d m;
-    m._11 = cos(angle);
-    m._12 = -sin(angle);
-    m._21 = sin(angle);
-    m._22 = cos(angle);
+    double c = cos(angle);
+    double s = sin(angle);
+    M2d m = {
+        ._11=c,._12=-s,
+        ._21=s,._22=c,
+    };
     return m;
 }
 
@@ -3817,9 +3821,10 @@ LADEF V2i v2i_reflect(V2i i, V2i n)
 
 LADEF M2i m2i_id(void)
 {
-    M2i m = m2i_zero();
-    m._11 = 1;
-    m._22 = 1;
+    M2i m = {
+        ._11=1,._12=0,
+        ._21=0,._22=1,
+    };
     return m;
 }
 
@@ -4052,9 +4057,10 @@ LADEF V2u v2u_reflect(V2u i, V2u n)
 
 LADEF M2u m2u_id(void)
 {
-    M2u m = m2u_zero();
-    m._11 = 1;
-    m._22 = 1;
+    M2u m = {
+        ._11=1,._12=0,
+        ._21=0,._22=1,
+    };
     return m;
 }
 
@@ -4385,10 +4391,11 @@ LADEF V3f v3f_reflect(V3f i, V3f n)
 
 LADEF M3f m3f_id(void)
 {
-    M3f m = m3f_zero();
-    m._11 = 1;
-    m._22 = 1;
-    m._33 = 1;
+    M3f m = {
+        ._11=1,._12=0,._13=0,
+        ._21=0,._22=1,._23=0,
+        ._31=0,._32=0,._33=1,
+    };
     return m;
 }
 
@@ -4428,31 +4435,37 @@ LADEF V3f m3f_mul_vec(M3f m, V3f v)
 
 LADEF M3f m3f_rot_x(float angle)
 {
-    M3f m = m3f_id();
-    m._22 = cosf(angle);
-    m._23 = -sinf(angle);
-    m._32 = sinf(angle);
-    m._33 = cosf(angle);
+    float c = cosf(angle);
+    float s = sinf(angle);
+    M3f m = {
+        ._11=1,._12=0,._13=0,
+        ._21=0,._22=c,._23=-s,
+        ._31=0,._32=s,._33=c,
+    };
     return m;
 }
 
 LADEF M3f m3f_rot_y(float angle)
 {
-    M3f m = m3f_id();
-    m._11 = cosf(angle);
-    m._13 = sinf(angle);
-    m._31 = -sinf(angle);
-    m._33 = cosf(angle);
+    float c = cosf(angle);
+    float s = sinf(angle);
+    M3f m = {
+        ._11=c,._12=0,._13=s,
+        ._21=0,._22=1,._23=0,
+        ._31=-s,._32=0,._33=c,
+    };
     return m;
 }
 
 LADEF M3f m3f_rot_z(float angle)
 {
-    M3f m = m3f_id();
-    m._11 = cosf(angle);
-    m._12 = -sinf(angle);
-    m._21 = sinf(angle);
-    m._22 = cosf(angle);
+    float c = cosf(angle);
+    float s = sinf(angle);
+    M3f m = {
+        ._11=c,._12=-s,._13=0,
+        ._21=s,._22=c,._23=0,
+        ._31=0,._32=0,._33=1,
+    };
     return m;
 }
 
@@ -4756,10 +4769,11 @@ LADEF V3d v3d_reflect(V3d i, V3d n)
 
 LADEF M3d m3d_id(void)
 {
-    M3d m = m3d_zero();
-    m._11 = 1;
-    m._22 = 1;
-    m._33 = 1;
+    M3d m = {
+        ._11=1,._12=0,._13=0,
+        ._21=0,._22=1,._23=0,
+        ._31=0,._32=0,._33=1,
+    };
     return m;
 }
 
@@ -4799,31 +4813,37 @@ LADEF V3d m3d_mul_vec(M3d m, V3d v)
 
 LADEF M3d m3d_rot_x(double angle)
 {
-    M3d m = m3d_id();
-    m._22 = cos(angle);
-    m._23 = -sin(angle);
-    m._32 = sin(angle);
-    m._33 = cos(angle);
+    double c = cos(angle);
+    double s = sin(angle);
+    M3d m = {
+        ._11=1,._12=0,._13=0,
+        ._21=0,._22=c,._23=-s,
+        ._31=0,._32=s,._33=c,
+    };
     return m;
 }
 
 LADEF M3d m3d_rot_y(double angle)
 {
-    M3d m = m3d_id();
-    m._11 = cos(angle);
-    m._13 = sin(angle);
-    m._31 = -sin(angle);
-    m._33 = cos(angle);
+    double c = cos(angle);
+    double s = sin(angle);
+    M3d m = {
+        ._11=c,._12=0,._13=s,
+        ._21=0,._22=1,._23=0,
+        ._31=-s,._32=0,._33=c,
+    };
     return m;
 }
 
 LADEF M3d m3d_rot_z(double angle)
 {
-    M3d m = m3d_id();
-    m._11 = cos(angle);
-    m._12 = -sin(angle);
-    m._21 = sin(angle);
-    m._22 = cos(angle);
+    double c = cos(angle);
+    double s = sin(angle);
+    M3d m = {
+        ._11=c,._12=-s,._13=0,
+        ._21=s,._22=c,._23=0,
+        ._31=0,._32=0,._33=1,
+    };
     return m;
 }
 
@@ -5059,10 +5079,11 @@ LADEF V3i v3i_reflect(V3i i, V3i n)
 
 LADEF M3i m3i_id(void)
 {
-    M3i m = m3i_zero();
-    m._11 = 1;
-    m._22 = 1;
-    m._33 = 1;
+    M3i m = {
+        ._11=1,._12=0,._13=0,
+        ._21=0,._22=1,._23=0,
+        ._31=0,._32=0,._33=1,
+    };
     return m;
 }
 
@@ -5332,10 +5353,11 @@ LADEF V3u v3u_reflect(V3u i, V3u n)
 
 LADEF M3u m3u_id(void)
 {
-    M3u m = m3u_zero();
-    m._11 = 1;
-    m._22 = 1;
-    m._33 = 1;
+    M3u m = {
+        ._11=1,._12=0,._13=0,
+        ._21=0,._22=1,._23=0,
+        ._31=0,._32=0,._33=1,
+    };
     return m;
 }
 
@@ -5692,11 +5714,12 @@ LADEF V4f v4f_reflect(V4f i, V4f n)
 
 LADEF M4f m4f_id(void)
 {
-    M4f m = m4f_zero();
-    m._11 = 1;
-    m._22 = 1;
-    m._33 = 1;
-    m._44 = 1;
+    M4f m = {
+        ._11=1,._12=0,._13=0,._14=0,
+        ._21=0,._22=1,._23=0,._24=0,
+        ._31=0,._32=0,._33=1,._34=0,
+        ._41=0,._42=0,._43=0,._44=1,
+    };
     return m;
 }
 
@@ -5745,31 +5768,40 @@ LADEF V4f m4f_mul_vec(M4f m, V4f v)
 
 LADEF M4f m4f_rot_x(float angle)
 {
-    M4f m = m4f_id();
-    m._22 = cosf(angle);
-    m._23 = -sinf(angle);
-    m._32 = sinf(angle);
-    m._33 = cosf(angle);
+    float c = cosf(angle);
+    float s = sinf(angle);
+    M4f m = {
+        ._11=1,._12=0,._13=0,._14=0,
+        ._21=0,._22=c,._23=-s,._24=0,
+        ._31=0,._32=s,._33=c,._34=0,
+        ._41=0,._42=0,._43=0,._44=1,
+    };
     return m;
 }
 
 LADEF M4f m4f_rot_y(float angle)
 {
-    M4f m = m4f_id();
-    m._11 = cosf(angle);
-    m._13 = sinf(angle);
-    m._31 = -sinf(angle);
-    m._33 = cosf(angle);
+    float c = cosf(angle);
+    float s = sinf(angle);
+    M4f m = {
+        ._11=c,._12=0,._13=s,._14=0,
+        ._21=0,._22=1,._23=0,._24=0,
+        ._31=-s,._32=0,._33=c,._34=0,
+        ._41=0,._42=0,._43=0,._44=1,
+    };
     return m;
 }
 
 LADEF M4f m4f_rot_z(float angle)
 {
-    M4f m = m4f_id();
-    m._11 = cosf(angle);
-    m._12 = -sinf(angle);
-    m._21 = sinf(angle);
-    m._22 = cosf(angle);
+    float c = cosf(angle);
+    float s = sinf(angle);
+    M4f m = {
+        ._11=c,._12=-s,._13=0,._14=0,
+        ._21=s,._22=c,._23=0,._24=0,
+        ._31=0,._32=0,._33=1,._34=0,
+        ._41=0,._42=0,._43=0,._44=1,
+    };
     return m;
 }
 
@@ -6092,11 +6124,12 @@ LADEF V4d v4d_reflect(V4d i, V4d n)
 
 LADEF M4d m4d_id(void)
 {
-    M4d m = m4d_zero();
-    m._11 = 1;
-    m._22 = 1;
-    m._33 = 1;
-    m._44 = 1;
+    M4d m = {
+        ._11=1,._12=0,._13=0,._14=0,
+        ._21=0,._22=1,._23=0,._24=0,
+        ._31=0,._32=0,._33=1,._34=0,
+        ._41=0,._42=0,._43=0,._44=1,
+    };
     return m;
 }
 
@@ -6145,31 +6178,40 @@ LADEF V4d m4d_mul_vec(M4d m, V4d v)
 
 LADEF M4d m4d_rot_x(double angle)
 {
-    M4d m = m4d_id();
-    m._22 = cos(angle);
-    m._23 = -sin(angle);
-    m._32 = sin(angle);
-    m._33 = cos(angle);
+    double c = cos(angle);
+    double s = sin(angle);
+    M4d m = {
+        ._11=1,._12=0,._13=0,._14=0,
+        ._21=0,._22=c,._23=-s,._24=0,
+        ._31=0,._32=s,._33=c,._34=0,
+        ._41=0,._42=0,._43=0,._44=1,
+    };
     return m;
 }
 
 LADEF M4d m4d_rot_y(double angle)
 {
-    M4d m = m4d_id();
-    m._11 = cos(angle);
-    m._13 = sin(angle);
-    m._31 = -sin(angle);
-    m._33 = cos(angle);
+    double c = cos(angle);
+    double s = sin(angle);
+    M4d m = {
+        ._11=c,._12=0,._13=s,._14=0,
+        ._21=0,._22=1,._23=0,._24=0,
+        ._31=-s,._32=0,._33=c,._34=0,
+        ._41=0,._42=0,._43=0,._44=1,
+    };
     return m;
 }
 
 LADEF M4d m4d_rot_z(double angle)
 {
-    M4d m = m4d_id();
-    m._11 = cos(angle);
-    m._12 = -sin(angle);
-    m._21 = sin(angle);
-    m._22 = cos(angle);
+    double c = cos(angle);
+    double s = sin(angle);
+    M4d m = {
+        ._11=c,._12=-s,._13=0,._14=0,
+        ._21=s,._22=c,._23=0,._24=0,
+        ._31=0,._32=0,._33=1,._34=0,
+        ._41=0,._42=0,._43=0,._44=1,
+    };
     return m;
 }
 
@@ -6417,11 +6459,12 @@ LADEF V4i v4i_reflect(V4i i, V4i n)
 
 LADEF M4i m4i_id(void)
 {
-    M4i m = m4i_zero();
-    m._11 = 1;
-    m._22 = 1;
-    m._33 = 1;
-    m._44 = 1;
+    M4i m = {
+        ._11=1,._12=0,._13=0,._14=0,
+        ._21=0,._22=1,._23=0,._24=0,
+        ._31=0,._32=0,._33=1,._34=0,
+        ._41=0,._42=0,._43=0,._44=1,
+    };
     return m;
 }
 
@@ -6712,11 +6755,12 @@ LADEF V4u v4u_reflect(V4u i, V4u n)
 
 LADEF M4u m4u_id(void)
 {
-    M4u m = m4u_zero();
-    m._11 = 1;
-    m._22 = 1;
-    m._33 = 1;
-    m._44 = 1;
+    M4u m = {
+        ._11=1,._12=0,._13=0,._14=0,
+        ._21=0,._22=1,._23=0,._24=0,
+        ._31=0,._32=0,._33=1,._34=0,
+        ._41=0,._42=0,._43=0,._44=1,
+    };
     return m;
 }
 
